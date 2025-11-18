@@ -1,0 +1,134 @@
+/* CSS Variables for theming */
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #fff;
+  --bg-tertiary: #f5f5f5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --text-tertiary: #777;
+  --border-color: #e0e0e0;
+  --border-color-light: #ddd;
+  --accent-color: #0066cc;
+  --accent-hover: #0052a3;
+  --shadow: rgba(0, 0, 0, 0.05);
+  --shadow-hover: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #131829;
+  --bg-tertiary: #1a1f35;
+  --text-primary: #e8eaed;
+  --text-secondary: #bdc1c6;
+  --text-tertiary: #9aa0a6;
+  --border-color: #2d3441;
+  --border-color-light: #3d4454;
+  --accent-color: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --shadow-hover: rgba(124, 58, 237, 0.3);
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px var(--shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] header {
+  background: linear-gradient(135deg, #131829 0%, #1a1f35 100%);
+  border-bottom-color: #2d3441;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.1);
+}
+
+header nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav a {
+  text-decoration: none;
+  color: var(--accent-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: var(--accent-hover);
+}
+
+header nav a:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.theme-toggle {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color-light);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  background: var(--border-color-light);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: linear-gradient(135deg, #1a1f35 0%, #1f2438 100%);
+  border-color: #3d4454;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(124, 58, 237, 0.1);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: linear-gradient(135deg, #2d3441 0%, #3d4454 100%);
+  border-color: #4a5568;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(124, 58, 237, 0.2);
+}
+
+.theme-toggle:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+main {
+  flex: 1;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="dark"] main {
+  background: linear-gradient(180deg, #0a0e27 0%, #0f1629 100%);
+  background-attachment: fixed;
+}
+

@@ -16,10 +16,13 @@ export const handlers = [
     const limit = Number(url.searchParams.get('limit') || 8)
     const query = url.searchParams.get('query')?.toLowerCase() || ''
     const category = url.searchParams.get('category') || ''
+    // Note: sortBy and sortOrder are handled client-side, so we ignore them here
     await delay(200)
     let list = products.filter(p => p.name.toLowerCase().includes(query))
     if (category) list = list.filter(p => p.category === category)
-    const body: ListResponse<Product> = { items: paginate(list, page, limit), page, limit, total: list.length }
+    // Don't paginate here - return all filtered items for client-side sorting
+    // Pagination will be handled after sorting in the client
+    const body: ListResponse<Product> = { items: list, page, limit, total: list.length }
     return HttpResponse.json(body)
   }),
 

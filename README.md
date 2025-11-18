@@ -102,3 +102,90 @@ You can adjust mock behavior in `src/mocks/handlers.ts`.
 3. Share the repository link through the Google Form (please check your email)
 
 ---
+
+## 📝 Implementation Notes
+
+### Design Decisions
+
+**Architecture & Structure:**
+- Separated API utilities (`src/utils/api.ts`) from components for better testability and reusability
+- Used feature-based folder structure (`src/features/products/`) to organize related components, styles, and tests
+- Implemented client-side sorting for better UX (API handles filtering and pagination)
+- Used URL search params to persist filter/search/sort state, enabling bookmarking and sharing
+
+**UI/UX Decisions:**
+- **Toolbar Design**: Horizontal layout with grouped controls (search, filter, sort) for easy discovery and use
+- **Product Cards**: Grid layout with hover effects and clear visual hierarchy (name, stock badge, category, price)
+- **Responsive Design**: Mobile-first approach with single-column layout on smaller screens
+- **Loading States**: Clear indicators during data fetching
+- **Empty States**: Helpful messaging with actions to clear filters when no results
+- **Error States**: User-friendly error messages with retry functionality
+
+**Accessibility:**
+- All form controls have proper `aria-label` attributes
+- Used semantic HTML (`article`, `nav`, `section`, `dl/dt/dd`)
+- Keyboard navigation support for all interactive elements
+- Visual focus indicators with proper contrast
+- Screen reader friendly with `aria-live` regions for dynamic content
+- Visually hidden labels for icon-only buttons
+
+**State Management:**
+- Used React hooks (`useState`, `useEffect`) with URL params for state synchronization
+- Leveraged React Router's `useSearchParams` for query parameter management
+- Simple, predictable data flow without external state management libraries
+
+### Trade-offs
+
+1. **Client-side Sorting**: Chose to implement sorting on the client side after API fetch, as the mock API doesn't support it. In production, this would be better handled server-side for performance with large datasets.
+
+2. **Category List Fetching**: The category dropdown fetches all products once to extract unique categories. A real API would have a `/categories` endpoint.
+
+3. **No Debouncing**: Search input doesn't have debouncing - in production, this would reduce API calls during typing.
+
+4. **CSS-only Styling**: Used vanilla CSS instead of a CSS-in-JS solution or component library for simplicity and to demonstrate raw CSS skills. A library like Tailwind or styled-components would speed up development.
+
+5. **Basic Error Handling**: Error handling is functional but could be more granular (network errors, timeout errors, etc.).
+
+### What I'd Do With More Time
+
+1. **Performance Optimizations:**
+   - Implement debouncing for search input (300ms delay)
+   - Add virtualization for large product lists
+   - Implement React Query or SWR for better caching and request management
+   - Add service worker for offline support
+
+2. **Enhanced Features:**
+   - Bulk actions (select multiple products)
+   - Advanced filters (price range, stock status)
+   - Saved filters/presets
+   - Export functionality (CSV, JSON)
+   - Product image placeholders/gallery
+
+3. **Better Testing:**
+   - Integration tests for complete user flows
+   - E2E tests with Playwright or Cypress
+   - Visual regression tests
+   - Performance tests
+   - More edge case coverage
+
+4. **UX Improvements:**
+   - Skeleton loaders instead of simple "Loading..." text
+   - Smooth transitions and animations
+   - Toast notifications for actions
+   - Confirmation dialogs for destructive actions
+   - Keyboard shortcuts (e.g., `/` to focus search)
+
+5. **Code Quality:**
+   - Add ESLint configuration with stricter rules
+   - Prettier for consistent formatting
+   - Storybook for component documentation
+   - More granular TypeScript types
+   - Custom hooks for reusable logic (`useProducts`, `useFilters`)
+
+6. **Accessibility Enhancements:**
+   - Full keyboard navigation testing
+   - Screen reader testing with actual assistive technologies
+   - High contrast mode support
+   - Reduced motion preferences
+
+---
