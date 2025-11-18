@@ -6,7 +6,7 @@ import App from './App'
 import './reset.css'
 
 async function boot() {
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV || import.meta.env.PROD) {
   const { worker } = await import('./mocks/browser')
   await worker.start({
     serviceWorker: { url: '/mockServiceWorker.js' },
